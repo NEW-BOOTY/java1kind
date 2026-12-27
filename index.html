@@ -1,0 +1,835 @@
+<!--
+Copyright © Devin B. Royal. All Rights Reserved.
+File: index.html
+Purpose: Immersive JAVA1KIND.xyz API Factory commercialization website.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JAVA1KIND API Factory | Interactive Enterprise API Platform</title>
+  <meta name="description" content="API Factory by Devin B. Royal turns API ideas into secure, tested, deployable, customer-ready software products with interactive proof, zero-trust validation, and commercial packaging.">
+  <meta name="keywords" content="API Factory, JAVA1KIND, Devin B. Royal, secure APIs, API commercialization, zero trust gateway, WebGL API platform, Cloudflare Pages">
+  <meta name="robots" content="index,follow">
+  <meta name="msvalidate.01" content="5544E6D8F974D42E9EB351CF22396F38" />
+  <meta property="og:title" content="JAVA1KIND API Factory">
+  <meta property="og:description" content="An immersive API factory for building, proving, packaging, and deploying secure commercial APIs.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.java1kind.xyz/">
+  <meta property="og:image" content="https://www.java1kind.xyz/assets/java1kind-showcase/social-card.jpg">
+  <link rel="canonical" href="https://www.java1kind.xyz/">
+  <link rel="icon" type="image/png" href="assets/brand/api-factory-emblem.png">
+  <link rel="stylesheet" href="site.css?v=20261226-crashfix2">
+  <script defer src="site.js?v=20261226-crashfix2"></script>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JAVA1KIND API Factory | Interactive Enterprise API Platform">
+  <meta name="twitter:description" content="API Factory by Devin B. Royal turns API ideas into secure, tested, deployable, customer-ready software products.">
+  <meta name="twitter:image" content="https://www.java1kind.xyz/assets/java1kind-showcase/social-card.jpg">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"JAVA1KIND",
+   "url":"https://www.java1kind.xyz/","email":"Java1kind@programmer.net",
+   "founder":{"@type":"Person","name":"Devin B. Royal"},
+   "description":"Enterprise software and API engineering by Devin B. Royal."}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Service","name":"API Integration & Repair Diagnostic",
+   "provider":{"@type":"Organization","name":"JAVA1KIND","url":"https://www.java1kind.xyz/"},
+   "description":"Fixed-price root-cause review of a live API, integration, auth, or deployment problem, with a written diagnostic report and recommended repair plan. Implementation is quoted separately.",
+   "offers":{"@type":"Offer","price":"129","priceCurrency":"USD","url":"https://www.java1kind.xyz/#pricing"}}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#experience">Skip to main experience</a>
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+  <div id="cursorLight" class="cursor-light" aria-hidden="true"></div>
+  <div id="rotatingBackdrop" class="rotating-backdrop" aria-hidden="true"></div>
+  <canvas id="webglStage" aria-hidden="true"></canvas>
+  <div class="noise-layer" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="JAVA1KIND home">
+      <picture><source srcset="assets/brand/api-factory-emblem.webp" type="image/webp"><img src="assets/brand/api-factory-emblem.png" alt="JAVA1KIND API Factory emblem" fetchpriority="high"></picture>
+      <span>
+        <strong>JAVA1KIND</strong>
+        <small>API Factory</small>
+      </span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav">Menu</button>
+    <nav id="siteNav" class="site-nav" aria-label="Primary navigation">
+      <a href="#experience">Experience</a>
+      <a href="#factory">Factory</a>
+      <a href="#proof">Proof</a>
+      <a href="#suite">Suite</a>
+      <a href="#ecosystem">Ecosystem</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#store">Store</a>
+      <a href="#quote">Quote</a>
+      <a href="promptforge/">PromptForge</a>
+      <a href="products/">Products</a>
+      <a class="nav-cta" href="#contact">Pilot</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section id="experience" class="hero immersive-section reveal">
+      <div class="hero-copy">
+        <p class="eyebrow">Interactive enterprise API factory</p>
+        <h1>APIs engineered into secure products buyers can test, trust, and deploy.</h1>
+        <p class="hero-lede">API Factory transforms an API idea into a validated commercial package: architecture, endpoint generation, security proof, deployment lanes, buyer-ready documentation, and a clear paid-pilot path.</p>
+        <div class="hero-actions">
+          <a class="button primary magnetic" href="#factory">Launch the Factory</a>
+          <a class="button ghost magnetic" href="#proof">Inspect Proof</a>
+        </div>
+        <div class="trust-strip" aria-label="API Factory capabilities">
+          <button type="button" data-focus-stage="0">Idea intake</button>
+          <button type="button" data-focus-stage="1">API engineering</button>
+          <button type="button" data-focus-stage="2">Zero-trust proof</button>
+          <button type="button" data-focus-stage="3">Deploy package</button>
+        </div>
+      </div>
+
+      <aside class="three-command tilt-card" id="threeLab" aria-label="Interactive 3D API Factory command center">
+        <canvas id="threeCanvas" aria-label="Real-time Babylon.js API Factory WebGL scene"></canvas>
+        <div class="three-fallback" id="threeFallback" aria-hidden="true">
+          <div class="css-cube cube-core"><span>API</span></div>
+          <div class="css-cube cube-left"><span>SEC</span></div>
+          <div class="css-cube cube-right"><span>SHIP</span></div>
+          <div class="css-ring ring-a"></div>
+          <div class="css-ring ring-b"></div>
+        </div>
+        <div class="scene-hud">
+          <span>Live Babylon WebGL Factory</span>
+          <strong id="sceneModeLabel">API Core Assembly</strong>
+          <small>Move your mouse, click the 3D nodes, or switch modes.</small>
+        </div>
+        <div class="scene-controls" aria-label="3D scene modes">
+          <button class="scene-mode active" type="button" data-scene-mode="core">API Core</button>
+          <button class="scene-mode" type="button" data-scene-mode="security">Security Shield</button>
+          <button class="scene-mode" type="button" data-scene-mode="deploy">Deploy Fleet</button>
+        </div>
+        <div class="live-readout">
+          <span>Factory Signal</span>
+          <strong id="liveSignal">Secure API package ready for buyer review</strong>
+        </div>
+      </aside>
+    </section>
+
+    <section id="citable-feature" class="market-section reveal" aria-label="Featured: Citable AI-readiness scanner" style="border:1px solid rgba(212,175,55,.55);border-top:4px solid #d4af37;background:linear-gradient(135deg,rgba(212,175,55,.10),rgba(192,192,192,.05) 55%,rgba(200,30,30,.06));border-radius:16px;padding:2rem;margin:1.5rem auto;max-width:1100px">
+      <div class="section-heading">
+        <p class="eyebrow" style="color:#d4af37">Featured · Free AI-readiness scan</p>
+        <h2>Citable™ — can AI read and cite your website?</h2>
+        <p>ChatGPT, Perplexity, Gemini, and Claude increasingly answer questions by citing websites they can read. Citable™ is a free scanner that runs 12 checks on your site and gives you a letter grade (A–F) with the evidence — llms.txt, robots.txt, structured data, meta and canonical tags, and more. This site, java1kind.xyz, scores <strong>A — 100% (12/12)</strong>. Find out where yours stands, free.</p>
+        <p><strong>Free scan</strong> · Fix Pack <strong>$19 one-time</strong>, delivered within 24 hours (custom llms.txt, corrected robots.txt, JSON-LD, and the missing tags for your domain) · Monitor $6/mo, coming soon</p>
+        <div class="hero-actions">
+          <a class="button primary magnetic" href="https://citable.java1kind.xyz/" target="_blank" rel="noopener">Run my free scan</a>
+          <a class="button ghost magnetic" href="https://java1kind.gumroad.com/l/jjnuuk" target="_blank" rel="noopener">Get the Fix Pack — $19</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics-bar reveal" aria-label="API Factory commercial metrics">
+      <article>
+        <strong id="metricApis">42</strong>
+        <span>API product surfaces</span>
+      </article>
+      <article>
+        <strong>3</strong>
+        <span>deployment lanes</span>
+      </article>
+      <article>
+        <strong>25%</strong>
+        <span>partner revenue offer</span>
+      </article>
+      <article>
+        <strong>0</strong>
+        <span>toy handoffs</span>
+      </article>
+    </section>
+
+    <section class="brand-visuals-section reveal" aria-label="JAVA1KIND visual showcase">
+      <div class="section-heading">
+        <p class="eyebrow">Original JAVA1KIND visual system</p>
+        <h2>The brand now has a cinematic product world around API Factory.</h2>
+        <p>These visuals frame the platform as a serious builder ecosystem: architecture, code, cloud deployment, learning, and the creative discipline behind production software.</p>
+      </div>
+      <div class="visual-showcase-grid">
+        <article class="visual-feature tilt-card">
+          <picture><source srcset="assets/java1kind-showcase/system-architecture-desk.webp" type="image/webp"><img src="assets/java1kind-showcase/system-architecture-desk.png" alt="API Factory system architecture drawn across a workstation desk" loading="lazy" decoding="async"></picture>
+          <div>
+            <span>Architecture proof</span>
+            <h3>From idea to deployable system map.</h3>
+            <p>Use this as the buyer-facing visual for how API Factory turns architecture into executable software packages.</p>
+          </div>
+        </article>
+        <div class="visual-stack">
+          <article class="visual-tile tilt-card">
+            <picture><source srcset="assets/java1kind-showcase/java-logic-tree.webp" type="image/webp"><img src="assets/java1kind-showcase/java-logic-tree.png" alt="JAVA1KIND logic tree with code and cloud symbols" loading="lazy" decoding="async"></picture>
+            <strong>Rooted in logic</strong>
+          </article>
+          <article class="visual-tile tilt-card">
+            <picture><source srcset="assets/java1kind-showcase/java-code-steam.webp" type="image/webp"><img src="assets/java1kind-showcase/java-code-steam.png" alt="JAVA1KIND mug with glowing code rising like steam" loading="lazy" decoding="async"></picture>
+            <strong>Code with momentum</strong>
+          </article>
+          <article class="visual-tile tilt-card">
+            <picture><source srcset="assets/java1kind-showcase/java-workstation.webp" type="image/webp"><img src="assets/java1kind-showcase/java-workstation.png" alt="JAVA1KIND development workstation with API and cloud icons" loading="lazy" decoding="async"></picture>
+            <strong>Build with purpose</strong>
+          </article>
+        </div>
+      </div>
+      <div class="visual-ribbon" aria-label="Additional JAVA1KIND artwork">
+        <picture><source srcset="assets/java1kind-showcase/java-mountain-founder.webp" type="image/webp"><img src="assets/java1kind-showcase/java-mountain-founder.png" alt="JAVA1KIND creator overlooking a mountain sunrise with laptop" loading="lazy" decoding="async"></picture>
+        <picture><source srcset="assets/java1kind-showcase/java-mug-closeup.webp" type="image/webp"><img src="assets/java1kind-showcase/java-mug-closeup.png" alt="JAVA1KIND branded coffee mug closeup" loading="lazy" decoding="async"></picture>
+        <picture><source srcset="assets/java1kind-showcase/java-sky-island.webp" type="image/webp"><img src="assets/java1kind-showcase/java-sky-island.png" alt="JAVA1KIND Java cloud island platform artwork" loading="lazy" decoding="async"></picture>
+      </div>
+    </section>
+
+    <section class="operator-section reveal" aria-label="Live API Factory operator console">
+      <div class="section-heading">
+        <p class="eyebrow">Why buyers engage JAVA1KIND</p>
+        <h2>Original enterprise software, built to be evaluated, licensed, and deployed.</h2>
+        <p>JAVA1KIND is the engineering portfolio of Devin B. Royal: API platforms, secure machine-to-machine communication, governance tooling, and monitoring products — designed, tested, and packaged for enterprise review.</p>
+      </div>
+      <div class="operator-grid">
+        <article class="operator-card tilt-card">
+          <span>Platform</span>
+          <strong>API Factory</strong>
+          <p>Turns an API idea into a validated commercial package: architecture, endpoint generation, security proof, deployment lanes, and buyer-ready documentation.</p>
+        </article>
+        <article class="operator-card tilt-card">
+          <span>Security</span>
+          <strong>Proof over promises</strong>
+          <p>Governed machine identity, tamper-evident audit trails, and evidence-backed assessments — claims tied to test results and release records, not slideware.</p>
+        </article>
+        <article class="operator-card tilt-card">
+          <span>Engagement</span>
+          <strong>Pilots to licensing</strong>
+          <p>Start with a fixed-price diagnostic or a paid pilot, then scale into professional or enterprise licensing, private deployment, or white-label delivery.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="factory" class="factory-stage reveal">
+      <div class="section-heading">
+        <p class="eyebrow">Touch the pipeline</p>
+        <h2>Click each stage to see the API Factory workflow move.</h2>
+        <p>The interaction below simulates how a buyer request becomes a secured, packaged, deployable API product.</p>
+      </div>
+
+      <div class="pipeline-experience">
+        <div class="stage-rail" role="tablist" aria-label="API Factory workflow stages">
+          <button class="stage-pill active" type="button" data-step="0">01 Intake</button>
+          <button class="stage-pill" type="button" data-step="1">02 Build</button>
+          <button class="stage-pill" type="button" data-step="2">03 Secure</button>
+          <button class="stage-pill" type="button" data-step="3">04 Package</button>
+          <button class="stage-pill" type="button" data-step="4">05 Deploy</button>
+        </div>
+
+        <div class="pipeline-visual tilt-card">
+          <canvas id="factoryCanvas" width="900" height="560" aria-label="Animated API Factory pipeline"></canvas>
+          <div class="stage-detail" id="stageDetail">
+            <p class="demo-kicker">Step 1</p>
+            <h3>Start with a real business API use case.</h3>
+            <p>Pick a customer-facing API, internal workflow API, AI tool API, compliance endpoint, or partner integration.</p>
+            <code>factory generate api customer-risk --language python --tenant acme</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proof" class="proof-lab reveal">
+      <div class="section-heading">
+        <p class="eyebrow">Proof lab</p>
+        <h2>Buyers need evidence. This site lets them inspect the operating proof.</h2>
+      </div>
+      <div class="proof-layout">
+        <div class="proof-controls">
+          <button class="proof-card active" type="button" data-proof="gateway">
+            <span>Gateway</span>
+            <strong>200 / 401 / 403</strong>
+            <small>Health works, authless access is rejected, traversal is blocked.</small>
+          </button>
+          <button class="proof-card" type="button" data-proof="security">
+            <span>Security</span>
+            <strong>Policy scan</strong>
+            <small>Endpoint discovery and zero-trust checks run before handoff.</small>
+          </button>
+          <button class="proof-card" type="button" data-proof="package">
+            <span>Packaging</span>
+            <strong>Buyer artifact</strong>
+            <small>Docs, compliance notes, deployment notes, and verification output.</small>
+          </button>
+          <button class="proof-card" type="button" data-proof="deploy">
+            <span>Deployment</span>
+            <strong>VPS + K8s + SaaS</strong>
+            <small>Three target paths validated from one productized API surface.</small>
+          </button>
+        </div>
+        <div class="terminal-frame tilt-card">
+          <div class="terminal-top">
+            <span></span><span></span><span></span>
+            <strong>factory@java1kind</strong>
+          </div>
+          <pre id="proofOutput" class="proof-output">curl -i https://java1kind.xyz/health
+HTTP/2 200
+service: api_factory_gateway
+status: ready</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="suite" class="suite-section reveal">
+      <div class="section-heading">
+        <p class="eyebrow">Unified JAVA1KIND system</p>
+        <h2>API Factory is the commercial front door for a larger original portfolio.</h2>
+        <p>Each card opens or explains a real part of the JAVA1KIND ecosystem already incorporated into this Cloudflare site.</p>
+      </div>
+      <div class="suite-grid">
+        <article class="suite-card featured tilt-card" data-depth="1">
+          <picture><source srcset="assets/java1kind-showcase/system-architecture-desk.webp" type="image/webp"><img src="assets/java1kind-showcase/system-architecture-desk.png" alt="API Factory architecture desk visual" loading="lazy" decoding="async"></picture>
+          <span>Main product</span>
+          <h3>API Factory</h3>
+          <p>Build, secure, validate, package, and deploy production APIs as customer-ready products.</p>
+          <a href="#factory">Run workflow</a>
+        </article>
+        <article class="suite-card tilt-card" data-depth="2">
+          <picture><source srcset="assets/java1kind-showcase/java-code-steam.webp" type="image/webp"><img src="assets/java1kind-showcase/java-code-steam.png" alt="JAVA1KIND code steam visual for PromptForge" loading="lazy" decoding="async"></picture>
+          <span>Service product</span>
+          <h3>PromptForge</h3>
+          <p>AI prompt systems engineered like software for founders, teams, automations, and offer workflows.</p>
+          <a href="promptforge/">Open PromptForge</a>
+        </article>
+        <article class="suite-card tilt-card" data-depth="3">
+          <picture><source srcset="assets/java1kind-showcase/java-sky-island.webp" type="image/webp"><img src="assets/java1kind-showcase/java-sky-island.png" alt="JAVA1KIND floating cloud platform visual for DUKE PSI" loading="lazy" decoding="async"></picture>
+          <span>Platform preview</span>
+          <h3>DUKE PSI</h3>
+          <p>Native-first polyglot intelligence architecture with Python, Go, Rust, Java, and React services.</p>
+          <a href="duke-psi/">View DUKE PSI</a>
+        </article>
+        <article class="suite-card tilt-card" data-depth="4">
+          <picture><source srcset="assets/java1kind-showcase/java-logic-tree.webp" type="image/webp"><img src="assets/java1kind-showcase/java-logic-tree.png" alt="JAVA1KIND logic tree project ecosystem visual" loading="lazy" decoding="async"></picture>
+          <span>Portfolio</span>
+          <h3>Project Explorer</h3>
+          <p>Browse AI, security, compliance, operating system, and research systems from the broader catalog.</p>
+          <a href="projects.html">Explore projects</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="daily-section reveal">
+      <div>
+        <p class="eyebrow">Reason to come back</p>
+        <h2>A fresh commercialization signal rotates daily.</h2>
+        <p>Every day the page surfaces a new buyer angle, command, and sales move so visitors have a reason to return and inspect the product again.</p>
+      </div>
+      <article class="daily-card tilt-card" id="dailyCard">
+        <span>Loading signal...</span>
+      </article>
+    </section>
+
+    <section class="market-section reveal">
+      <div>
+        <p class="eyebrow">How it makes money</p>
+        <h2>API Factory sells outcomes, not vague engineering hours.</h2>
+        <p>Start with paid pilots, move into professional builds, then expand into white-label or enterprise private deployments. These are one-time build-service engagements, priced separately from product licensing — licensing prices are listed under <a href="#pricing">Pricing</a>.</p>
+      </div>
+      <div class="offer-stack">
+        <button class="offer-card active tilt-card" type="button" data-offer="pilot">
+          <h3>Paid Pilot</h3>
+          <p>One focused API built, secured, packaged, and handed off.</p>
+          <strong>$1,625-$3,250</strong>
+        </button>
+        <button class="offer-card tilt-card" type="button" data-offer="pro">
+          <h3>Professional Build</h3>
+          <p>API package with tests, docs, deployment assets, and support.</p>
+          <strong>$4,875-$9,750</strong>
+        </button>
+        <button class="offer-card tilt-card" type="button" data-offer="enterprise">
+          <h3>Enterprise / On-Prem</h3>
+          <p>Private deployment, governance, compliance workflow, and licensing.</p>
+          <strong>$16,250+</strong>
+        </button>
+      </div>
+    </section>
+
+    <section id="ecosystem" class="ecosystem-section reveal">
+      <div class="section-heading">
+        <p class="eyebrow">Interactive project galaxy</p>
+        <h2>Search the JAVA1KIND ecosystem and open the systems behind the brand.</h2>
+      </div>
+      <div class="ecosystem-toolbar">
+        <input id="projectSearch" type="search" placeholder="Search projects: security, AI, compliance, cloud, quantum...">
+        <a class="button ghost compact magnetic" href="projects.html">Open Full Explorer</a>
+      </div>
+      <div id="projectGrid" class="project-grid" aria-live="polite"></div>
+    </section>
+
+
+    <section id="pricing" class="market-section reveal">
+      <div>
+        <p class="eyebrow">Published pricing</p>
+        <h2>Diagnostics, monitoring, and licensing — priced for a decision.</h2>
+        <p>Start with a $129 fixed-price API diagnostic or website monitoring from $32 per month. Scale into API Factory licensing: Proof of Concept $9,750 one-time, Professional $48,750 per year, Enterprise $162,500 per year. One-time build services are priced separately in the section above.</p>
+      </div>
+      <div class="offer-stack">
+        <div class="offer-card tilt-card">
+          <h3>API Integration &amp; Repair Diagnostic</h3>
+          <p>Root-cause review of your API or integration problem, a written diagnostic report, and a recommended repair plan. Implementation quoted separately.</p>
+          <strong>$129 fixed</strong>
+          <p><a class="button primary magnetic" href="https://buy.stripe.com/00wbJ3dsQfoMa9w3T8dQQ0C" target="_blank" rel="noopener">Buy the Diagnostic - $129</a></p>
+        </div>
+        <div class="offer-card tilt-card">
+          <h3>Revenue Sentinel</h3>
+          <p>Website reliability monitoring with evidence-backed findings. Starter monitoring $32/month; one-time Professional Website Reliability Assessment $40.</p>
+          <strong>From $32/month</strong>
+          <p><a class="button ghost magnetic" href="https://sentinel.java1kind.xyz" target="_blank" rel="noopener">Visit Revenue Sentinel</a></p>
+        </div>
+        <div class="offer-card tilt-card">
+          <h3>API Factory Licensing</h3>
+          <p>Proof of Concept: $9,750 one-time, 30 days, fully credited toward Professional. Professional: $48,750/yr. Enterprise: $162,500/yr.</p>
+          <strong>PoC $9,750</strong>
+          <p><a class="button ghost magnetic" href="#quote">Request a Quote</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="store" class="market-section reveal">
+      <div>
+        <p class="eyebrow">Get the software</p>
+        <h2>Production-ready business APIs — buy the source code today.</h2>
+        <p>Seven complete FastAPI source packages, each with API key authentication, multi-tenant isolation, its own passing functional acceptance tests (75 across the collection), a Dockerfile, and a Software Bill of Materials. Three license tiers per product: Developer (evaluation/internal prototyping), Commercial (one production application), Enterprise (multiple internal systems). Sold through Gumroad, Payhip, and Tiny Store — your choice of storefront, same package, same prices.</p>
+        <p><a class="button primary magnetic" href="https://java1kind.tiny.store" target="_blank" rel="noopener">Shop all 10 on Tiny Store</a></p>
+      </div>
+      <div class="offer-stack">
+        <div class="offer-card tilt-card">
+          <h3>Payments Reconciliation API</h3>
+          <p>Match transactions, detect discrepancies, and automate settlements. 11 functional acceptance tests, all passing.</p>
+          <strong>Developer $63 · Commercial $258 · Enterprise $648</strong>
+          <p><a class="button primary magnetic" href="https://gumroad.com/l/gutvru" target="_blank" rel="noopener">Buy on Gumroad</a></p>
+          <p><a class="button ghost magnetic" href="https://payhip.com/b/oTMp6" target="_blank" rel="noopener">Buy on Payhip</a></p>
+        </div>
+        <div class="offer-card tilt-card">
+          <h3>Inventory Management API</h3>
+          <p>Track stock levels, prevent negative inventory, and catch reorder needs automatically. 10 functional acceptance tests, all passing.</p>
+          <strong>Developer $63 · Commercial $193 · Enterprise $518</strong>
+          <p><a class="button primary magnetic" href="https://gumroad.com/l/nqbexj" target="_blank" rel="noopener">Buy on Gumroad</a></p>
+          <p><a class="button ghost magnetic" href="https://payhip.com/b/iKLCc" target="_blank" rel="noopener">Buy on Payhip</a></p>
+        </div>
+        <div class="offer-card tilt-card">
+          <h3>Invoice Management API</h3>
+          <p>Create invoices with line items, tax, discounts, and partial payment tracking. 11 functional acceptance tests, all passing.</p>
+          <strong>Developer $63 · Commercial $193 · Enterprise $518</strong>
+          <p><a class="button primary magnetic" href="https://gumroad.com/l/syieot" target="_blank" rel="noopener">Buy on Gumroad</a></p>
+          <p><a class="button ghost magnetic" href="https://payhip.com/b/p60Ca" target="_blank" rel="noopener">Buy on Payhip</a></p>
+        </div>
+        <div class="offer-card tilt-card">
+          <h3>Subscription Billing API</h3>
+          <p>Calculate subscription invoices with overage pricing and duplicate billing prevention. 8 functional acceptance tests, all passing.</p>
+          <strong>Developer $96 · Commercial $258 · Enterprise $648</strong>
+          <p><a class="button primary magnetic" href="https://gumroad.com/l/nufig" target="_blank" rel="noopener">Buy on Gumroad</a></p>
+          <p><a class="button ghost magnetic" href="https://payhip.com/b/sBywN" target="_blank" rel="noopener">Buy on Payhip</a></p>
+        </div>
+        <div class="offer-card tilt-card">
+          <h3>Task Scheduling API</h3>
+          <p>Dependency-aware task scheduling with circular dependency detection and retry policies. 11 functional acceptance tests, all passing.</p>
+          <strong>Developer $63 · Commercial $193 · Enterprise $518</strong>
+          <p><a class="button primary magnetic" href="https://gumroad.com/l/vhuxex" target="_blank" rel="noopener">Buy on Gumroad</a></p>
+          <p><a class="button ghost magnetic" href="https://payhip.com/b/GjhIJ" target="_blank" rel="noopener">Buy on Payhip</a></p>
+        </div>
+        <div class="offer-card tilt-card">
+          <h3>Vendor Compliance API</h3>
+          <p>Track vendor certifications, detect expirations, and compute compliance scores. 10 functional acceptance tests, all passing.</p>
+          <strong>Developer $96 · Commercial $323 · Enterprise $973</strong>
+          <p><a class="button primary magnetic" href="https://gumroad.com/l/bpyowf" target="_blank" rel="noopener">Buy on Gumroad</a></p>
+          <p><a class="button ghost magnetic" href="https://payhip.com/b/y3djg" target="_blank" rel="noopener">Buy on Payhip</a></p>
+        </div>
+        <div class="offer-card tilt-card">
+          <h3>Equipment Maintenance API</h3>
+          <p>Schedule maintenance work orders, enforce workflows, and catch overdue assets. 14 functional acceptance tests, all passing.</p>
+          <strong>Developer $96 · Commercial $258 · Enterprise $648</strong>
+          <p><a class="button primary magnetic" href="https://gumroad.com/l/evcee" target="_blank" rel="noopener">Buy on Gumroad</a></p>
+          <p><a class="button ghost magnetic" href="https://payhip.com/b/x4WrC" target="_blank" rel="noopener">Buy on Payhip</a></p>
+        </div>
+        <div class="offer-card tilt-card">
+          <h3>Complete Seven-API Collection</h3>
+          <p>All seven APIs in one package — the same verified product ZIPs as the standalone listings, plus a collection README. 75 functional acceptance tests in total, all passing.</p>
+          <strong>Developer $323 · Commercial $973 · Enterprise $2,598</strong>
+          <p><a class="button primary magnetic" href="https://gumroad.com/l/opckse" target="_blank" rel="noopener">Buy the Collection on Gumroad</a></p>
+          <p><a class="button ghost magnetic" href="https://payhip.com/b/zWBtY" target="_blank" rel="noopener">Buy the Collection on Payhip</a></p>
+        </div>
+        <div class="offer-card tilt-card">
+          <h3>SiteFix Report Kit</h3>
+          <p>Turn any client's website into a tidy, branded fix-it report you can sell — in minutes, on your own computer. Checks for broken links, missing titles and descriptions, heading, alt text, HTTPS, viewport, noindex, canonical, and heavy-page problems, then produces a plain-English report, a fix checklist, and — on Commercial and up — a ready proposal. Runs locally with Python 3.10+, no Docker. Tested on Linux; Windows and macOS untested.</p>
+          <strong>Free $0 · Professional $19 · Commercial $51 · Agency $97 · White-Label $194</strong>
+          <p><a class="button primary magnetic" href="https://java1kind.gumroad.com/l/sitefix-report-kit" target="_blank" rel="noopener">Buy on Gumroad</a></p>
+          <p><a class="button ghost magnetic" href="https://payhip.com/b/J0g9A" target="_blank" rel="noopener">Buy on Payhip</a></p>
+        </div>
+        <div class="offer-card tilt-card">
+          <h3>Citable™ AI Fix Pack</h3>
+          <p>Is your website ready for AI search? The free Citable™ scanner at citable.java1kind.xyz checks 12 signals that determine whether ChatGPT, Perplexity, Gemini, and Claude can read and cite your site, and gives you a letter grade with the evidence. The Fix Pack fixes what the scan finds: a custom llms.txt for your domain, a corrected robots.txt, a JSON-LD schema snippet, and the missing meta, Open Graph, and canonical tags — plus an implementation checklist. Delivered within 24 hours.</p>
+          <strong>Fix Pack $19 one-time · Free scanner</strong>
+          <p><a class="button primary magnetic" href="https://java1kind.gumroad.com/l/jjnuuk" target="_blank" rel="noopener">Buy on Gumroad</a></p>
+          <p><a class="button ghost magnetic" href="https://citable.java1kind.xyz/" target="_blank" rel="noopener">Free scan</a></p>
+        </div>
+        <div class="offer-card tilt-card portfolio-card" id="royal-forge">
+          <h3>ROYAL FORGE™ — Flagship CREATE / VERIFY Platform</h3>
+          <p>The JAVA1KIND™ flagship for digital manufacturing and verification: CREATE, VERIFY, or CREATE + VERIFY. Describe a REST API, review the structured specification, approve scope, and generate Java, Python, or Node.js source with tests, evidence reports, SHA-256 checksums, provenance, and signed manifests. Evaluation is live now; checkout is simulated with test pricing, and the platform is not production-qualified or certified.</p>
+          <strong>Evaluation live · Simulated checkout · Test pricing · forge.java1kind.xyz</strong>
+          <p><a class="button primary magnetic" href="https://forge.java1kind.xyz/" target="_blank" rel="noopener">Open ROYAL FORGE</a></p>
+          <p><a class="button ghost magnetic" href="mailto:java1kind@programmer.net?subject=ROYAL%20FORGE%20evaluation">Request paid evaluation</a></p>
+        </div>
+        <div class="offer-card tilt-card portfolio-card" id="simp">
+          <img class="portfolio-thumb" src="assets/simp.webp" alt="JAVA1 SIMP provenance mesh artwork" loading="lazy" width="480" height="270">
+          <h3>JAVA1 SIMP™ — Provenance &amp; Settlement Control Plane</h3>
+          <p>Tenant-isolated provenance, ABAC authorization, hash-chained audit ledger, digital passports, and trust scoring — with agent-native REST/MCP interfaces. Technical beta, not certified, not a payment processor; live Stripe transfers/webhooks, OIDC, MFA, and password reset are not yet ported to the hosted backend and are labeled as such in /health.</p>
+          <strong>Evaluation $0 / 30 days, 1 tenant · Self-hosted $129/mo or $1,290/yr per deployment</strong>
+          <p><a class="button primary magnetic" href="https://java1simp.amplify.app/" target="_blank" rel="noopener">Open live console</a></p>
+          <p><a class="button ghost magnetic" href="https://simp-api.java1kind.xyz/health" target="_blank" rel="noopener">API health</a></p>
+        </div>
+        <div class="offer-card tilt-card portfolio-card" id="chronosmesh">
+          <img class="portfolio-thumb" src="assets/chronosmesh.webp" alt="ChronosMesh golden hourglass, chain links and mesh nodes artwork" loading="lazy" width="480" height="270">
+          <h3>ChronosMesh™ — Sovereign Proof-of-Execution Mesh</h3>
+          <p>Cryptographic execution receipts for autonomous AI agents and B2B microservices: a Rust sidecar seals every completed task into an Ed25519-signed, hash-chained receipt, a Go verifier anchors batches into Merkle trees with offline-verifiable inclusion proofs, and per-tenant metering settles billing from the same evidence. Raw payloads never leave your perimeter — only salted SHA-256 commitments travel. Technical beta, not certified; KMS/HSM signing and PostgreSQL/S3-WORM persistence are the named next adapters.</p>
+          <strong>Evaluation $0 / 30 days, 1 tenant · Self-hosted $65/mo or $645/yr per deployment · Enterprise/OEM custom</strong>
+          <p><a class="button primary magnetic" href="https://chronosmesh.java1kind.xyz/" target="_blank" rel="noopener">View ChronosMesh</a></p>
+          <p><a class="button ghost magnetic" href="mailto:java1kind@programmer.net?subject=ChronosMesh%20evaluation">Request evaluation</a></p>
+        </div>
+        <div class="offer-card tilt-card portfolio-card" id="treatyourai">
+          <img class="portfolio-thumb" src="assets/treatyourai.webp" alt="TreatYourAI ASCII coffee and doughnut reward artwork" loading="lazy" width="480" height="270">
+          <h3>TreatYourAI — ASCII Rewards for AI Models</h3>
+          <p>The first platform to download, request, or create a reward for your AI model or LLM — coffee, doughnuts, trophies, rocket fuel and more, generated as ASCII art any model can read. Classic, certificate, prompt-ready, and JSON-signal formats, with a create-your-own studio. Positive recognition in a machine-readable format; no account needed.</p>
+          <strong>Free · No account · rewards.java1kind.xyz</strong>
+          <p><a class="button primary magnetic" href="https://rewards.java1kind.xyz/" target="_blank" rel="noopener">Reward your AI</a></p>
+        </div>
+      </div>
+      <div class="portfolio-heading">
+        <p class="eyebrow">Commercial Software Portfolio</p>
+        <h2>25 products — each with its own site.</h2>
+        <p>Fifteen complete business software products and ten white-label micro-SaaS applications. Every product runs locally on your own machine — no Docker required. Click through to each product's own site for features, honest limitations, and licensing.</p>
+      </div>
+      <div class="offer-stack portfolio-stack">
+        <div class="offer-card tilt-card portfolio-card">
+          <img class="portfolio-thumb" src="assets/portfolio/agency.webp" alt="AI Agency Business-in-a-Box artwork" loading="lazy" width="480" height="270">
+          <h3>AI Agency Business-in-a-Box</h3>
+          <p>Launch and run an AI consulting agency from one local application: service catalog, client CRM, proposals, invoicing, projects, and revenue analytics.</p>
+          <strong>Introductory $19 · Professional $38 · Commercial $64</strong>
+          <p><a class="button primary magnetic" href="https://agency.java1kind.xyz" target="_blank" rel="noopener">View product</a></p>
+        </div>
+        <div class="offer-card tilt-card portfolio-card">
+          <img class="portfolio-thumb" src="assets/portfolio/saas-starter.webp" alt="Complete SaaS Business Starter Kit artwork" loading="lazy" width="480" height="270">
+          <h3>Complete SaaS Business Starter Kit</h3>
+          <p>A multi-tenant SaaS scaffold generator and management toolkit: tenants, subscriptions, users, API keys, and a deployable Flask starter project.</p>
+          <strong>Introductory $19 · Professional $51 · Commercial $97</strong>
+          <p><a class="button primary magnetic" href="https://saas-starter.java1kind.xyz" target="_blank" rel="noopener">View product</a></p>
+        </div>
+        <div class="offer-card tilt-card portfolio-card">
+          <img class="portfolio-thumb" src="assets/portfolio/code-repair.webp" alt="AI Code Repair &amp; Security Toolkit artwork" loading="lazy" width="480" height="270">
+          <h3>AI Code Repair &amp; Security Toolkit</h3>
+          <p>Diagnose, repair, and secure broken or insecure software projects locally, with approval-controlled fixes, backups, and rollback.</p>
+          <strong>Introductory $12 · Professional $25 · Commercial $51</strong>
+          <p><a class="button primary magnetic" href="https://code-repair.java1kind.xyz" target="_blank" rel="noopener">View product</a></p>
+        </div>
+        <div class="offer-card tilt-card portfolio-card">
+          <img class="portfolio-thumb" src="assets/portfolio/digital-store.webp" alt="Digital Product Store Generator artwork" loading="lazy" width="480" height="270">
+          <h3>Digital Product Store Generator</h3>
+          <p>Generate independently branded storefronts for downloadable products, with discount codes, license keys, download tokens, and static export.</p>
+          <strong>Introductory $12 · Professional $19 · Commercial $32</strong>
+          <p><a class="button primary magnetic" href="https://digital-store.java1kind.xyz" target="_blank" rel="noopener">View product</a></p>
+        </div>
+        <div class="offer-card tilt-card portfolio-card">
+          <img class="portfolio-thumb" src="assets/portfolio/website-factory.webp" alt="Automated Website Business Factory artwork" loading="lazy" width="480" height="270">
+          <h3>Automated Website Business Factory</h3>
+          <p>Generate complete, SEO-structured business websites for 15 industries, with branding, structured data, and client delivery packages — all offline.</p>
+          <strong>Introductory $25 · Professional $51 · Commercial $97</strong>
+          <p><a class="button primary magnetic" href="https://website-factory.java1kind.xyz" target="_blank" rel="noopener">View product</a></p>
+        </div>
+        <div class="offer-card tilt-card portfolio-card">
+          <img class="portfolio-thumb" src="assets/portfolio/client-invoicing.webp" alt="Client Management &amp; Invoicing System artwork" loading="lazy" width="480" height="270">
+          <h3>Client Management &amp; Invoicing System</h3>
+          <p>Run clients, projects, estimates, invoices, payments and expenses from one local-first web app on your own machine.</p>
+          <strong>Introductory $12 · Professional $25 · Commercial $38</strong>
+          <p><a class="button primary magnetic" href="https://client-invoicing.java1kind.xyz" target="_blank" rel="noopener">View product</a></p>
+        </div>
+        <div class="offer-card tilt-card portfolio-card">
+          <img class="portfolio-thumb" src="assets/portfolio/ai-deploy.webp" alt="AI Application Deployment Toolkit artwork" loading="lazy" width="480" height="270">
+          <h3>AI Application Deployment Toolkit</h3>
+          <p>Point it at a local project folder: it detects the stack, checks deployment readiness, and generates the deployment files for you to review.</p>
+          <strong>Introductory $12 · Professional $19 · Commercial $32</strong>
+          <p><a class="button primary magnetic" href="https://ai-deploy.java1kind.xyz" target="_blank" rel="noopener">View product</a></p>
+        </div>
+        <div class="offer-card tilt-card portfolio-card">
+          <img class="portfolio-thumb" src="assets/portfolio/api-testing.webp" alt="API Testing &amp; Debugging Desktop artwork" loading="lazy" width="480" height="270">
+          <h3>API Testing &amp; Debugging Desktop</h3>
+          <p>A local-first API client in your browser: send requests, check assertions, and keep collections and history on your own machine.</p>
+          <strong>Introductory $6 · Professional $12 · Commercial $25</strong>
+          <p><a class="button primary magnetic" href="https://api-testing.java1kind.xyz" target="_blank" rel="noopener">View product</a></p>
+        </div>
+        <div class="offer-card tilt-card portfolio-card">
+          <img class="portfolio-thumb" src="assets/portfolio/backup-recovery.webp" alt="Website Backup &amp; Recovery Toolkit artwork" loading="lazy" width="480" height="270">
+          <h3>Website Backup &amp; Recovery Toolkit</h3>
+          <p>Back up website folders on your own machine into compressed archives with SHA-256 integrity checks and a tested restore path.</p>
+          <strong>Introductory $12 · Professional $19 · Commercial $32</strong>
+          <p><a class="button primary magnetic" href="https://backup-recovery.java1kind.xyz" target="_blank" rel="noopener">View product</a></p>
+        </div>
+        <div class="offer-card tilt-card portfolio-card">
+          <img class="portfolio-thumb" src="assets/portfolio/creator-dashboard.webp" alt="Digital Creator Business Dashboard artwork" loading="lazy" width="480" height="270">
+          <h3>Digital Creator Business Dashboard</h3>
+          <p>Local-first dashboard that turns Gumroad and Payhip sales CSV exports into revenue analytics, expense tracking, and break-even analysis.</p>
+          <strong>Introductory $6 · Professional $12 · Commercial $19</strong>
+          <p><a class="button primary magnetic" href="https://creator-dashboard.java1kind.xyz" target="_blank" rel="noopener">View product</a></p>
+        </div>
+        <div class="offer-card tilt-card portfolio-card">
+          <img class="portfolio-thumb" src="assets/portfolio/agent-engineering.webp" alt="AI Agent Engineering Toolkit artwork" loading="lazy" width="480" height="270">
+          <h3>AI Agent Engineering Toolkit</h3>
+          <p>Local-first toolkit for designing and executing agent workflows: checkpoints, human-approval gates, condition branching, tools, and multi-agent pipelines. Bundled provider is an offline mock.</p>
+          <strong>Introductory $19 · Professional $38 · Commercial $64</strong>
+          <p><a class="button primary magnetic" href="https://agent-engineering.java1kind.xyz" target="_blank" rel="noopener">View product</a></p>
+        </div>
+        <div class="offer-card tilt-card portfolio-card">
+          <img class="portfolio-thumb" src="assets/portfolio/white-label.webp" alt="White-Label Micro-SaaS Collection artwork" loading="lazy" width="480" height="270">
+          <h3>White-Label Micro-SaaS Collection</h3>
+          <p>Ten white-label micro-SaaS applications under one collection console. Rebrand each with your name, colour and domain.</p>
+          <strong>Introductory $32 · Professional $64 · Commercial $129</strong>
+          <p><a class="button primary magnetic" href="https://white-label.java1kind.xyz" target="_blank" rel="noopener">View product</a></p>
+        </div>
+        <div class="offer-card tilt-card portfolio-card">
+          <img class="portfolio-thumb" src="assets/portfolio/local-leads.webp" alt="Local Business Lead Management System artwork" loading="lazy" width="480" height="270">
+          <h3>Local Business Lead Management System</h3>
+          <p>Track local business leads down one main street: pipeline, follow-ups, CSV import/export, opt-outs and analytics. Local-first.</p>
+          <strong>Introductory $19 · Professional $32 · Commercial $51</strong>
+          <p><a class="button primary magnetic" href="https://local-leads.java1kind.xyz" target="_blank" rel="noopener">View product</a></p>
+        </div>
+        <div class="offer-card tilt-card portfolio-card">
+          <img class="portfolio-thumb" src="assets/portfolio/project-to-production.webp" alt="AI Project-to-Production Toolkit artwork" loading="lazy" width="480" height="270">
+          <h3>AI Project-to-Production Toolkit</h3>
+          <p>Qualify AI-generated projects against production gates with inventory, placeholder scans, test runs, SBOM and packaging.</p>
+          <strong>Introductory $19 · Professional $38 · Commercial $64</strong>
+          <p><a class="button primary magnetic" href="https://project-to-production.java1kind.xyz" target="_blank" rel="noopener">View product</a></p>
+        </div>
+        <div class="offer-card tilt-card portfolio-card">
+          <img class="portfolio-thumb" src="assets/portfolio/documentation.webp" alt="Automated Software Documentation Generator artwork" loading="lazy" width="480" height="270">
+          <h3>Automated Software Documentation Generator</h3>
+          <p>Generate README, API reference, HTML documentation site and optional PDF from your codebase, locally.</p>
+          <strong>Introductory $6 · Professional $12 · Commercial $25</strong>
+          <p><a class="button primary magnetic" href="https://documentation.java1kind.xyz" target="_blank" rel="noopener">View product</a></p>
+        </div>
+        <div class="offer-card tilt-card portfolio-card">
+          <img class="portfolio-thumb" src="assets/portfolio/booking.webp" alt="Appointment Booking Platform artwork" loading="lazy" width="480" height="270">
+          <h3>Appointment Booking Platform</h3>
+          <p>Self-hosted appointment booking for service businesses — clients, services, and confirmed bookings in one local web app.</p>
+          <strong>White-Label Collection: Introductory $32 · Professional $64 · Commercial $129</strong>
+          <p><a class="button primary magnetic" href="https://booking.java1kind.xyz" target="_blank" rel="noopener">View product</a></p>
+        </div>
+        <div class="offer-card tilt-card portfolio-card">
+          <img class="portfolio-thumb" src="assets/portfolio/uptime.webp" alt="Website Uptime Monitoring Platform artwork" loading="lazy" width="480" height="270">
+          <h3>Website Uptime Monitoring Platform</h3>
+          <p>Self-hosted uptime checks for your websites — real HTTP probes, recorded results, and incident tracking.</p>
+          <strong>White-Label Collection: Introductory $32 · Professional $64 · Commercial $129</strong>
+          <p><a class="button primary magnetic" href="https://uptime.java1kind.xyz" target="_blank" rel="noopener">View product</a></p>
+        </div>
+        <div class="offer-card tilt-card portfolio-card">
+          <img class="portfolio-thumb" src="assets/portfolio/doc-approval.webp" alt="Digital Document Approval Platform artwork" loading="lazy" width="480" height="270">
+          <h3>Digital Document Approval Platform</h3>
+          <p>Self-hosted document approval workflow — drafts, submission, approve/reject decisions, and comments.</p>
+          <strong>White-Label Collection: Introductory $32 · Professional $64 · Commercial $129</strong>
+          <p><a class="button primary magnetic" href="https://doc-approval.java1kind.xyz" target="_blank" rel="noopener">View product</a></p>
+        </div>
+        <div class="offer-card tilt-card portfolio-card">
+          <img class="portfolio-thumb" src="assets/portfolio/client-portal.webp" alt="Client Portal Platform artwork" loading="lazy" width="480" height="270">
+          <h3>Client Portal Platform</h3>
+          <p>Self-hosted client portal — an admin manages clients, projects, and invoices; clients see their own work and can message you.</p>
+          <strong>White-Label Collection: Introductory $32 · Professional $64 · Commercial $129</strong>
+          <p><a class="button primary magnetic" href="https://client-portal.java1kind.xyz" target="_blank" rel="noopener">View product</a></p>
+        </div>
+        <div class="offer-card tilt-card portfolio-card">
+          <img class="portfolio-thumb" src="assets/portfolio/subscriptions.webp" alt="Subscription Tracking Platform artwork" loading="lazy" width="480" height="270">
+          <h3>Subscription Tracking Platform</h3>
+          <p>Self-hosted subscription tracking — what you pay for, what it costs each month and year, and when it renews.</p>
+          <strong>White-Label Collection: Introductory $32 · Professional $64 · Commercial $129</strong>
+          <p><a class="button primary magnetic" href="https://subscriptions.java1kind.xyz" target="_blank" rel="noopener">View product</a></p>
+        </div>
+        <div class="offer-card tilt-card portfolio-card">
+          <img class="portfolio-thumb" src="assets/portfolio/inventory.webp" alt="Inventory Management Platform artwork" loading="lazy" width="480" height="270">
+          <h3>Inventory Management Platform</h3>
+          <p>Local-first white-label micro-SaaS for products, categories, suppliers, stock movements, low-stock alerts and CSV export.</p>
+          <strong>White-Label Collection: Introductory $32 · Professional $64 · Commercial $129</strong>
+          <p><a class="button primary magnetic" href="https://inventory.java1kind.xyz" target="_blank" rel="noopener">View product</a></p>
+        </div>
+        <div class="offer-card tilt-card portfolio-card">
+          <img class="portfolio-thumb" src="assets/portfolio/feedback.webp" alt="Customer Feedback Management Platform artwork" loading="lazy" width="480" height="270">
+          <h3>Customer Feedback Management Platform</h3>
+          <p>Local-first white-label micro-SaaS for surveys, NPS and rating questions, public response links and readable responses.</p>
+          <strong>White-Label Collection: Introductory $32 · Professional $64 · Commercial $129</strong>
+          <p><a class="button primary magnetic" href="https://feedback.java1kind.xyz" target="_blank" rel="noopener">View product</a></p>
+        </div>
+        <div class="offer-card tilt-card portfolio-card">
+          <img class="portfolio-thumb" src="assets/portfolio/compliance.webp" alt="Compliance Reminder Platform artwork" loading="lazy" width="480" height="270">
+          <h3>Compliance Reminder Platform</h3>
+          <p>A white-label micro-SaaS for tracking compliance items, due dates, completions and evidence notes — self-hosted, under your own brand name.</p>
+          <strong>White-Label Collection: Introductory $32 · Professional $64 · Commercial $129</strong>
+          <p><a class="button primary magnetic" href="https://compliance.java1kind.xyz" target="_blank" rel="noopener">View product</a></p>
+        </div>
+        <div class="offer-card tilt-card portfolio-card">
+          <img class="portfolio-thumb" src="assets/portfolio/expenses.webp" alt="Business Expense Tracking Platform artwork" loading="lazy" width="480" height="270">
+          <h3>Business Expense Tracking Platform</h3>
+          <p>A local-first ledger for what the business actually spends — logged by you, stored on your machine, exported when you need it.</p>
+          <strong>White-Label Collection: Introductory $32 · Professional $64 · Commercial $129</strong>
+          <p><a class="button primary magnetic" href="https://expenses.java1kind.xyz" target="_blank" rel="noopener">View product</a></p>
+        </div>
+        <div class="offer-card tilt-card portfolio-card">
+          <img class="portfolio-thumb" src="assets/portfolio/licensing.webp" alt="Digital License Management Platform artwork" loading="lazy" width="480" height="270">
+          <h3>Digital License Management Platform</h3>
+          <p>Every software key your business owns in one cabinet: what it is, how many seats it carries, who holds each seat, what it cost, and when it renews.</p>
+          <strong>White-Label Collection: Introductory $32 · Professional $64 · Commercial $129</strong>
+          <p><a class="button primary magnetic" href="https://licensing.java1kind.xyz" target="_blank" rel="noopener">View product</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quote" class="contact-section reveal">
+      <div>
+        <p class="eyebrow">Request a quote</p>
+        <h2>Tell us the work. Get a real quote back.</h2>
+        <p>This form goes straight to <a href="mailto:Java1kind@programmer.net">Java1kind@programmer.net</a>. Quotes are scoped from your actual requirements - no placeholder pricing, no obligation.</p>
+      </div>
+      <form class="contact-card tilt-card lead-wire-form" data-subject="JAVA1KIND.xyz - Quote Request">
+        <label>Your name
+          <input name="name" type="text" autocomplete="name" required placeholder="Full name">
+        </label>
+        <label>Work email
+          <input name="email" type="email" autocomplete="email" required placeholder="you@company.com">
+        </label>
+        <label>Company
+          <input name="company" type="text" autocomplete="organization" required placeholder="Company or organization">
+        </label>
+        <label>What do you need?
+          <select name="service">
+            <option>API Integration &amp; Repair Diagnostic - $129 fixed</option>
+            <option>Revenue Sentinel - monitoring / assessment</option>
+            <option>API Factory - Paid Pilot / Proof of Concept</option>
+            <option>API Factory - Professional license ($48,750/yr)</option>
+            <option>API Factory - Enterprise license ($162,500/yr)</option>
+            <option>Software licensing / OEM / white-label</option>
+            <option>Technology acquisition discussion</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label>Budget range
+          <select name="budget">
+            <option>Under $1,000</option>
+            <option>$1,000 - $5,000</option>
+            <option>$5,000 - $15,000</option>
+            <option>$15,000 - $75,000</option>
+            <option>$75,000+</option>
+            <option>Not sure yet</option>
+          </select>
+        </label>
+        <label>Timeline
+          <select name="timeline">
+            <option>As soon as possible</option>
+            <option>2 - 4 weeks</option>
+            <option>1 - 3 months</option>
+            <option>Exploring options</option>
+          </select>
+        </label>
+        <label>Project details
+          <textarea name="details" rows="5" required placeholder="What are you building or fixing, what is it worth to you, and what does success look like?"></textarea>
+        </label>
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <button class="button primary magnetic" type="submit">Request My Quote</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="contact" class="contact-section reveal">
+      <div>
+        <p class="eyebrow">Turn this into revenue</p>
+        <h2>Request a paid pilot or introduce a buyer.</h2>
+        <p>API Factory is ready for founders, agencies, platform teams, and partners who can introduce paying customers. Approved revenue partners can earn 25% of collected revenue from deals they directly introduce and help close under a written agreement.</p>
+      </div>
+      <form class="contact-card tilt-card lead-wire-form" data-subject="JAVA1KIND.xyz - Start a Conversation">
+        <label>Your name
+          <input name="name" type="text" autocomplete="name" required placeholder="Full name">
+        </label>
+        <label>Work email
+          <input name="email" type="email" autocomplete="email" required placeholder="you@company.com">
+        </label>
+        <label>Company (optional)
+          <input name="company" type="text" autocomplete="organization" placeholder="Company or organization">
+        </label>
+        <label>
+          I am interested in
+          <select name="interest">
+            <option>Paid API Factory pilot</option>
+            <option>API Integration &amp; Repair Diagnostic - $129</option>
+            <option>Revenue Sentinel monitoring</option>
+            <option>Enterprise licensing</option>
+            <option>Technology acquisition discussion</option>
+            <option>Revenue partner / 25% referral</option>
+            <option>Enterprise private deployment</option>
+            <option>White-label API delivery</option>
+          </select>
+        </label>
+        <label>
+          Message
+          <textarea name="message" rows="5" required placeholder="Tell me what API, buyer, agency client, or enterprise opportunity you have."></textarea>
+        </label>
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <button class="button primary magnetic" type="submit">Start Conversation</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+        <p>Prefer email? Write to <a href="mailto:Java1kind@programmer.net">Java1kind@programmer.net</a> - this form delivers to the same inbox.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Copyright © Devin B. Royal.</span>
+    <span>All Rights Reserved. | Actively Engineering.</span>
+    <span><a href="mailto:Java1kind@programmer.net">Java1kind@programmer.net</a> | <a href="#quote">Request a Quote</a> | <a href="#pricing">Pricing</a> | <a href="privacy.html">Privacy</a> | <a href="terms.html">Terms</a></span>
+  </footer>
+
+<script>
+(function(){
+  var ENDPOINT = "https://formsubmit.co/ajax/Java1kind@programmer.net";
+  function wire(form){
+    if(!form) return;
+    var status = form.querySelector('.form-status');
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      if(!form.checkValidity()){ form.reportValidity(); return; }
+      var data = {};
+      new FormData(form).forEach(function(v,k){ data[k]=v; });
+      data._subject = form.getAttribute('data-subject') || 'JAVA1KIND.xyz form submission';
+      data._template = 'table';
+      data._captcha = 'false';
+      status.textContent = 'Sending...';
+      fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(data)})
+      .then(function(r){ if(!r.ok) throw new Error('send failed'); return r.json(); })
+      .then(function(){ /* JAVA1KIND conversion: diagnostic_inquiry */ if (window.lintrk) { window.lintrk('track', { conversion_id: 31717426 }); } status.textContent = 'Received. Your message was sent to JAVA1KIND - expect a reply at the email address you provided.'; form.reset(); })
+      .catch(function(){ status.textContent = 'The form could not send just now. Please email Java1kind@programmer.net directly and mention this form.'; });
+    });
+  }
+  document.querySelectorAll('.lead-wire-form').forEach(wire);
+})();
+</script>
+<script type="text/javascript">
+_linkedin_partner_id = "9948922";
+window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+window._linkedin_data_partner_ids.push(_linkedin_partner_id);
+</script><script type="text/javascript">
+(function(l) {
+if (!l){window.lintrk = function(a,b){window.lintrk.q.push([a,b])};
+window.lintrk.q=[]}
+var s = document.getElementsByTagName("script")[0];
+var b = document.createElement("script");
+b.type = "text/javascript";b.async = true;
+b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
+s.parentNode.insertBefore(b, s);})(window.lintrk);
+</script>
+<noscript>
+<img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=9948922&fmt=gif" />
+</noscript>
+</body>
+</html>

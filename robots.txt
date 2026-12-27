@@ -1,0 +1,6 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+User-agent: *
+Allow: /
+Disallow: /cdn-cgi/
+
+Sitemap: https://www.java1kind.xyz/sitemap.xml
